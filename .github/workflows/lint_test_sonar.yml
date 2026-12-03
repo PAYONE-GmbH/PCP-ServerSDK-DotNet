@@ -53,7 +53,7 @@ jobs:
           dotnet sonarscanner begin \
           /k:"PAYONE-GmbH_PCP-ServerSDK-DotNet" \
           /o:"payone-gmbh" \
-          /d:sonar.login="${{ secrets.SONAR_TOKEN }}" \
+          /d:sonar.token="$SONAR_TOKEN" \
           /d:sonar.language="cs" \
           /d:sonar.host.url="https://sonarcloud.io" \
           /d:sonar.sln="PCP-ServerSDK-DotNet.sln" \
@@ -64,4 +64,4 @@ jobs:
           /d:sonar.cpd.exclusions="**/Endpoints/**" \
           /d:sonar.cs.dotnet.version="8.0.401"
           ./scripts.sh build
-          dotnet sonarscanner end /d:sonar.login="${{ secrets.SONAR_TOKEN }}"
+          dotnet sonarscanner end /d:sonar.token="$SONAR_TOKEN"
